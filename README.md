@@ -1,4 +1,4 @@
-Liberty Test Application - BadApp
+# Liberty Test Application - BadApp
 
 Drop the badapp.war into dropins folder
 
