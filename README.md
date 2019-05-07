@@ -10,4 +10,9 @@ Drop the `target/badapp.war` into Liberty's `dropins` folder
 - Write a random message to messages.log: http://localhost:9080/badapp/Angry
 - Write 5 trace messages: http://localhost:9080/badapp/Chatty
 - Write 20 trace messages: http://localhost:9080/badapp/Chatty?numTraces=20
-
+- Leak 1k bytes: http://localhost:9080/badapp/Leaky
+- Leak 1M bytes: http://localhost:9080/badapp/Leaky?numBytes=1000000
+- Sleep for a random amount of time up to 5s: http://localhost:9080/badapp/Pokey
+- Sleep for a random amount of time up to 60s: http://localhost:9080/badapp/Pokey?delay=60000
+- Sleep for 125 +/- 25 ms: http://localhost:9080/badapp/Steady
+- Request a system GC: http://localhost:9080/badapp/Impatient
