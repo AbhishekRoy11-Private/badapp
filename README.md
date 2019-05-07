@@ -1,6 +1,11 @@
 # Liberty Test Application - BadApp
 
-Drop the badapp.war into dropins folder
+## Build
+1. `git clone` 
+1. `mvn install`
+
+## Run
+Drop the `target/badapp.war` into Liberty's `dropins` folder
 
 - Write a random message to messages.log: http://localhost:9080/badapp/Angry
 - Write 5 trace messages: http://localhost:9080/badapp/Chatty
