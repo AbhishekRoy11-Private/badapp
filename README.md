@@ -8,6 +8,7 @@
 Drop the `target/badapp.war` into Liberty's `dropins` folder
 
 - Write a random message to messages.log: http://localhost:9080/badapp/Angry
+- Write a random JSON message to SystemOut/SystemErr: http://localhost:9080/badapp/AngryJson
 - Write 5 trace messages: http://localhost:9080/badapp/Chatty
 - Write 20 trace messages: http://localhost:9080/badapp/Chatty?numTraces=20
 - Leak 1k bytes: http://localhost:9080/badapp/Leaky
