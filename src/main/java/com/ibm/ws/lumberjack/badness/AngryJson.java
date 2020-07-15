@@ -15,11 +15,11 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet("/AngryJson")
 public class AngryJson extends HttpServlet {
     private static final long serialVersionUID = 1L;
-    private static final String[] msgs = { "{\"message\":\"BADAP0001W: quit bugging me.\"}",
-                                           "{\"message\":\"BADAP0002W: go away.\"}",
-                                           "{\"message\":\"BADAP0003W: why don't you go find an app that likes you?\"}",
-                                           "{\"message\":\"BADAP0010E: you should have gone to the other presentation.\"}",
-                                           "{\"message\":\"BADAP0011E: if you leave now you can still get cookies in the hallway.\"}" };
+    private static final String[] msgs = { "{\"ibm_messageId\":\"BADAP0001W\",\"message\":\"quit bugging me.\",\"loglevel\":\"WARNING\"}",
+                                           "{\"ibm_messageId\":\"BADAP0002W\",\"message\":\"go away.\", \"loglevel\":\"WARNING\"}",
+                                           "{\"ibm_messageId\":\"BADAP0003W\",\"message\":\"why don't you go find an app that likes you?\",\"loglevel\":\"WARNING\"}",
+                                           "{\"ibm_messageId\":\"BADAP0010E\",\"message\":\"you should have gone to the other presentation.\",\"loglevel\":\"SEVERE\"}",
+                                           "{\"ibm_messageId\":\"BADAP0011E\",\"message\":\"if you leave now you can still get cookies in the hallway.\",\"loglevel\":\"SEVERE\"}" };
 
     private static final int numMsgs = msgs.length;
     private static volatile int nextMsg = 0;
@@ -37,7 +37,7 @@ public class AngryJson extends HttpServlet {
 
         // print W to SystemOut, print E to SystemErr
 
-        if (msg.charAt(21) == 'W') {
+        if (msg.charAt(27) == 'W') {
             System.out.println(msg);
             printStream = "SystemOut";
         } else {
