@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
@@ -13,8 +14,8 @@ import javax.servlet.http.HttpServletResponse;
  * where after each thread that is created, a delay will occur (also specified in the URL field)
  */
 @WebServlet("/Spinny")
-public class Spinny implements Runnable{
-	
+public class Spinny extends HttpServlet implements Runnable {
+	private static final long serialVersionUID = 1L;
 	private static volatile boolean finished = false;
 	private static int threadsToRun = 0;
 	
