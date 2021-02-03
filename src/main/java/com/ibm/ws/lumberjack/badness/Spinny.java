@@ -85,11 +85,11 @@ public class Spinny implements Runnable{
 	}
 	
 	// Force all threads to run within this method
-	// Threads will run in this method until the last thread was created
+	// Threads will run in this method until the last thread is executed to run
 	@Override
 	public void run() {
 		while(!finished) {
-			// Stay in this loop until all threads have been created
+			// Stay in this loop until all threads have been executed
 		}
 		
 	}
