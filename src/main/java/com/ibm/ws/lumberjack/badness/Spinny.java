@@ -9,6 +9,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.math.BigInteger;
 
 /**
  * Spinny servlet runs a particular number of threads (specified in the URL field) 
@@ -57,18 +58,19 @@ public class Spinny extends HttpServlet{
 			listOfThreads[i] = new Thread(task);
 		}
 		
-		logger.log(Level.INFO, "\n>>>>> Start executing threads..");
+		logger.log(Level.INFO, ">>>>> Start executing threads..");
+		
 		// Run threads
 		for(int i =0; i < threadsToRun; i++) {
-			
 			listOfThreads[i].start();
-			logger.log(Level.INFO, "\nThread-" + (i + 1) + " started.");
+			logger.log(Level.INFO, "Thread-" + (i + 1) + " started.");
 			
 			// Simulate delay
 			try {
 				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next thread..");
 				Thread.sleep(delay * 1000);
-			} catch (InterruptedException e) {
+			} 
+			catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
@@ -83,7 +85,57 @@ public class Spinny extends HttpServlet{
 		doGet(request, response);
 	}
 	
-	
+}
+
+class RunnableTask implements Runnable {
+
+	// Force all threads to run within this method
+	// Threads will run in this method until the last thread is executed to run
+	@Override
+	public void run() {
+		while(!Spinny.finished) {
+			// Stay in this loop until all threads have been executed
 			
+			// Run a CPU intensive task -- Compute a large factorial OR the number of prime numbers in [0..n]
+			
+			//-- Add method here
+			
+		}
+		
+	}
+	
+	// Computes the factorial of a positive integer n, where n >= 1
+	void factorial(int n) {
+		BigInteger fact = BigInteger.valueOf(1);
+	    for (int i = 1; i <= n; i++)
+	        fact = fact.multiply(BigInteger.valueOf(i));
+	}
+	
+	// Prints the number of primes from [1..n]
+	void sieveOfEratosthenes(int n) { 
+		
+        // Create a boolean array "prime[0..n]" and initialize 
+        // all entries it as true. A value in prime[i] will 
+        // finally be false if i is Not a prime, else true. 
+        boolean prime[] = new boolean[n+1]; 
+        
+        for(int i=0;i<n;i++) 
+            prime[i] = true; 
+        
+        for(int p = 2; p*p <=n; p++) { 
+            // If prime[p] is not changed, then it is a prime 
+            if(prime[p] == true) { 
+                // Update all multiples of p 
+                for(int i = p*p; i <= n; i += p) 
+                    prime[i] = false; 
+            } 
+        } 
+        
+        // Print all prime numbers 
+        for(int i = 2; i <= n; i++) { 
+            if(prime[i] == true) 
+                System.out.print(i + " "); 
+        } 
+    }
 
 }
