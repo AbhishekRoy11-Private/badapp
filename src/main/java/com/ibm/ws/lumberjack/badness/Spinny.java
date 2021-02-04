@@ -25,14 +25,18 @@ public class Spinny extends HttpServlet{
 	}
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// Reset the volatile variable
+		finished = false;
 		
 		// Set variables to default values
 		int threadsToRun = 8;
 		int delay = 0;
+		int finalDelay = 0;
 		
-		// Extract the delay and number of threads to create -- specified within the URL
+		// Extract the delay, final delay, and number of threads to create -- specified within the URL
 		String delayAsString = request.getParameter("delay");
 		String threadsAsString = request.getParameter("threads");
+		String finalDelayAsString = request.getParameter("finalDelay");
 		
 		Logger logger = Logger.getLogger("com.ibm.ws.lumberjack.badness.Spinny");
 		
@@ -44,9 +48,11 @@ public class Spinny extends HttpServlet{
 			if (threadsAsString != null) {
 				threadsToRun = Integer.valueOf(threadsAsString);
 			}
+			if (finalDelayAsString != null) {
+				finalDelay = Integer.valueOf(finalDelayAsString);
+			}
 		} catch (NumberFormatException e) {
 		}
-		
 		
 		Thread[] listOfThreads = new Thread[threadsToRun];
 		
@@ -62,23 +68,34 @@ public class Spinny extends HttpServlet{
 		
 		// Run threads
 		for(int i =0; i < threadsToRun; i++) {
-			listOfThreads[i].start();
-			logger.log(Level.INFO, "Thread-" + (i + 1) + " started.");
 			
 			// Simulate delay
 			try {
-				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next thread..");
+				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next Thread-" + (i+1));
 				Thread.sleep(delay * 1000);
 			} 
 			catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+			listOfThreads[i].start();
+			logger.log(Level.INFO, "Thread-" + (i + 1) + " started.");
+			
+		}
+		
+		// Allow all the threads to run together for a specified time
+		try {
+			logger.log(Level.INFO, "Allowing all threads to run for a final " + finalDelay + " seconds.");
+			Thread.sleep(finalDelay * 1000);
+		} 
+		catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 		
 		// Now break the loop that the threads are trapped in
 		finished = true;
-		logger.log(Level.INFO, "\n\n>>>>> Threads finished");
+		logger.log(Level.INFO, ">>>>> Threads finished");
 	}
 			
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
