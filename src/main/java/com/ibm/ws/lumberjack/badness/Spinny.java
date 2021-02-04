@@ -1,7 +1,8 @@
 package com.ibm.ws.lumberjack.badness;
 
 import java.io.IOException;
-import java.time.Instant;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -14,10 +15,9 @@ import javax.servlet.http.HttpServletResponse;
  * where after each thread that is created, a delay will occur (also specified in the URL field)
  */
 @WebServlet("/Spinny")
-public class Spinny extends HttpServlet implements Runnable {
+public class Spinny extends HttpServlet{
 	private static final long serialVersionUID = 1L;
-	private static volatile boolean finished = false;
-	private static int threadsToRun = 0;
+	public static volatile boolean finished = false;
 	
 	public Spinny() {
 	        
@@ -25,10 +25,15 @@ public class Spinny extends HttpServlet implements Runnable {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		// Set variables to default values
+		int threadsToRun = 8;
+		int delay = 0;
+		
 		// Extract the delay and number of threads to create -- specified within the URL
 		String delayAsString = request.getParameter("delay");
 		String threadsAsString = request.getParameter("threads");
-		int delay = 0;
+		
+		Logger logger = Logger.getLogger("com.ibm.ws.lumberjack.badness.Spinny");
 		
 		// Convert values into Integer format
 		try {
@@ -42,58 +47,43 @@ public class Spinny extends HttpServlet implements Runnable {
 		}
 		
 		
-		// Create start time
-		long startTime = Instant.now().toEpochMilli()/1000;
 		Thread[] listOfThreads = new Thread[threadsToRun];
 		
+		logger.log(Level.INFO, ">>>>> Create threads");
 		
 		// Create threads
 		for(int i = 0; i < threadsToRun; i++) {
-			Spinny spinny = new Spinny();
-			listOfThreads[i] = new Thread(spinny);
+			RunnableTask task = new RunnableTask();
+			listOfThreads[i] = new Thread(task);
 		}
 		
+		logger.log(Level.INFO, "\n>>>>> Start executing threads..");
 		// Run threads
 		for(int i =0; i < threadsToRun; i++) {
 			
-			long currentTime = Instant.now().toEpochMilli()/1000;
-			
-			// Only one thread should be ran every interval of (delay) seconds
-			while( ((startTime+(delay*(i))) - currentTime) > 0) {
-				//wait in this loop until we can run the next thread
-				currentTime = Instant.now().toEpochMilli()/1000;
-			}
 			listOfThreads[i].start();
+			logger.log(Level.INFO, "\nThread-" + (i + 1) + " started.");
+			
+			// Simulate delay
+			try {
+				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next thread..");
+				Thread.sleep(delay * 1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		}
 		
 		// Now break the loop that the threads are trapped in
 		finished = true;
-		
-		// End threads
-		for(int i =0; i < threadsToRun; i++) {
-			
-			if(listOfThreads[i] != null && !listOfThreads[i].isInterrupted()) {
-				listOfThreads[i].interrupt();
-			}
-		}
-				
-		
+		logger.log(Level.INFO, "\n\n>>>>> Threads finished");
 	}
 			
-	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doGet(request, response);
 	}
 	
-	// Force all threads to run within this method
-	// Threads will run in this method until the last thread is executed to run
-	@Override
-	public void run() {
-		while(!finished) {
-			// Stay in this loop until all threads have been executed
-		}
-		
-	}
+	
 			
 
 }
