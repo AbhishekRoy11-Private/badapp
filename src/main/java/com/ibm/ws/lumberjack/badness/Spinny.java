@@ -30,8 +30,8 @@ public class Spinny extends HttpServlet{
 		
 		// Set variables to default values
 		int threadsToRun = 8;
-		int delay = 0;
-		int finalDelay = 0;
+		int delay = 10;
+		int finalDelay = 30;
 		
 		// Extract the delay, final delay, and number of threads to create -- specified within the URL
 		String delayAsString = request.getParameter("delay");
@@ -71,7 +71,7 @@ public class Spinny extends HttpServlet{
 			
 			// Simulate delay
 			try {
-				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next Thread-" + (i+1));
+				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next Thread-" + (i+1) + "..");
 				Thread.sleep(delay * 1000);
 			} 
 			catch (InterruptedException e) {
