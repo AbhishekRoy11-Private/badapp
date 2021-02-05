@@ -71,7 +71,7 @@ public class Spinny extends HttpServlet{
 			
 			// Simulate delay
 			try {
-				logger.log(Level.INFO, "Waiting " + delay + " seconds to run next Thread-" + (i+1) + "..");
+				logger.log(Level.INFO, "Waiting " + delay + " seconds to run Thread-" + (i+1) + "..");
 				Thread.sleep(delay * 1000);
 			} 
 			catch (InterruptedException e) {
