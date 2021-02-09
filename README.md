@@ -17,3 +17,6 @@ Drop the `target/badapp.war` into Liberty's `dropins` folder
 - Sleep for a random amount of time up to 60s: http://localhost:9080/badapp/Pokey?delay=60000
 - Sleep for 125 +/- 25 ms: http://localhost:9080/badapp/Steady
 - Request a system GC: http://localhost:9080/badapp/Impatient
+- Start a thread every 10 seconds until we reach the 8th thread, then allow all threads to run together for 30 seconds: http://localhost:9080/badapp/Spinny
+- Start a thread every 5 seconds until we reach the 16th thread, then allow all threads to run together for 8 seconds: http://localhost:9080/badapp/Spinny?threads=16&delay=5&finalDelay=8
+- Start a thread every 3 seconds until we reach the 10th thread, then allow all threads to run together for 5 seconds: http://localhost:9080/badapp/Spinny?threads=10&delay=3&finalDelay=5
