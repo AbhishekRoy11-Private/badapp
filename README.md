@@ -2,7 +2,70 @@
 
 ## Build
 1. `git clone` 
-1. `mvn install`
+2. Please create `settings.xml` file under this path`${user.home}/.m2/`.Please replace TaaS artifactory server credentials for both `central` and `snapshots` entries.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd" xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	
+  <servers>
+    <server>
+      <username>YOUR_EMAIL_ADDRESS</username>
+      <password>YOUR_ARTIFACTORY_W3_ENCRYPTED_PASSWORD</password>
+      <id>central</id>
+    </server>
+    <server>
+      <username>YOUR_EMAIL_ADDRESS</username>
+      <password>YOUR_ARTIFACTORY_W3_ENCRYPTED_PASSWORD</password>
+      <id>snapshots</id>
+    </server>
+  </servers>
+  <profiles>
+    <profile>
+      <repositories>
+        <repository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>central</id>
+          <name>hyc-wassvt-team-maven-virtual</name>
+          <url>https://na.artifactory.swg-devops.com/artifactory/hyc-wassvt-team-maven-virtual</url>
+        </repository>
+        <repository>
+          <snapshots />
+          <id>snapshots</id>
+          <name>hyc-wassvt-team-maven-virtual</name>
+          <url>https://na.artifactory.swg-devops.com/artifactory/hyc-wassvt-team-maven-virtual</url>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>central</id>
+          <name>hyc-wassvt-team-maven-virtual</name>
+          <url>https://na.artifactory.swg-devops.com/artifactory/hyc-wassvt-team-maven-virtual</url>
+        </pluginRepository>
+        <pluginRepository>
+          <snapshots />
+          <id>snapshots</id>
+          <name>hyc-wassvt-team-maven-virtual</name>
+          <url>https://na.artifactory.swg-devops.com/artifactory/hyc-wassvt-team-maven-virtual</url>
+        </pluginRepository>
+      </pluginRepositories>
+      <id>artifactory</id>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>artifactory</activeProfile>
+  </activeProfiles>
+</settings>
+
+```
+3. `mvn install`
+
+4. Follow this doc if you want to publish new [release](https://github.ibm.com/was-svt/svtMessageApp/wiki/How-to-publish-a-release-using-maven-release-plugin%3F)
 
 ## Run
 Drop the `target/badapp.war` into Liberty's `dropins` folder
