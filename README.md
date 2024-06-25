@@ -68,7 +68,10 @@
 4. Follow this doc if you want to publish new [release](https://github.ibm.com/was-svt/svtMessageApp/wiki/How-to-publish-a-release-using-maven-release-plugin%3F)
 
 ## Run
-Drop the `target/badapp.war` into Liberty's `dropins` folder
+
+`mvn liberty:run`
+
+Or, drop the `target/badapp.war` into Liberty's `dropins` folder
 
 - Write a random message to messages.log: http://localhost:9080/badapp/Angry
 - Write a random JSON message to SystemOut/SystemErr: http://localhost:9080/badapp/AngryJson
