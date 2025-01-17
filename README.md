@@ -86,3 +86,5 @@ Or, drop the `target/badapp.war` into Liberty's `dropins` folder
 - Start a thread every 10 seconds until we reach the 8th thread, then allow all threads to run together for 30 seconds: http://localhost:9080/badapp/Spinny
 - Start a thread every 5 seconds until we reach the 16th thread, then allow all threads to run together for 8 seconds: http://localhost:9080/badapp/Spinny?threads=16&delay=5&finalDelay=8
 - Start a thread every 3 seconds until we reach the 10th thread, then allow all threads to run together for 5 seconds: http://localhost:9080/badapp/Spinny?threads=10&delay=3&finalDelay=5
+- Print a unicode character (e.g. 65 = A): http://localhost:9080/badapp/Unicode?unicode=65
+- Print all unicode characters (0 - 126): http://localhost:9080/badapp/Unicode?unicode=all
