@@ -1,0 +1,4 @@
+# use this for muli-arch
+FROM scratch
+
+COPY --chmod=0755 target/badapp.war badapp.war
